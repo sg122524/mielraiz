@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.dashboard-hero {
+    height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+        url('https://images.unsplash.com/photo-1471943311424-646960669fbc?q=80&w=1600&auto=format&fit=crop');
+
+    background-size: cover;
+    background-position: center;
+
+    position: relative;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.dashboard-content {
+    color: white;
+    z-index: 2;
+    padding: 20px;
+    animation: fadeIn 2s ease;
+}
+
+.dashboard-content h1 {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.4);
+}
+
+.dashboard-content p {
+    font-size: 1.4rem;
+    max-width: 700px;
+    margin: auto;
+    text-shadow: 1px 1px 8px rgba(0,0,0,0.4);
+}
+
+/* 🐝 Abeja */
+
+.bee {
+    position: absolute;
+    width: 80px;
+
+    top: 20%;
+    left: -120px;
+
+    animation: flyBee 20s ease-in-out infinite;
+
+    z-index: 3;
+
+    filter: drop-shadow(0 0 10px rgba(255, 200, 0, 0.6));
+}
+
+.bee img {
+    width: 100%;
+    transform: scaleX(-1);
+}
+
+@keyframes flyBee {
+
+    0% {
+        left: -120px;
+        top: 20%;
+    }
+
+    25% {
+        top: 25%;
+    }
+
+    50% {
+        top: 18%;
+    }
+
+    75% {
+        top: 24%;
+    }
+
+    100% {
+        left: 110%;
+        top: 20%;
+    }
+}
+
+/* ✨ glow */
+
+.glow {
+    position: absolute;
+
+    width: 500px;
+    height: 500px;
+
+    background: rgba(255, 191, 0, 0.12);
+
+    border-radius: 50%;
+
+    filter: blur(80px);
+
+    animation: pulse 6s infinite alternate;
+}
+
+.glow1 {
+    top: -100px;
+    left: -100px;
+}
+
+.glow2 {
+    bottom: -120px;
+    right: -120px;
+}
+
+@keyframes pulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.2);
+    }
+}
+
+@keyframes fadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 🌎 mapa */
+
+.map-section {
+    background: #f8f5ef;
+    padding: 80px 20px;
+}
+
+#map {
+    height: 600px;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+</style>
+
+<!-- 🌿 HERO -->
+
+<section class="dashboard-hero">
+
+    <!-- ✨ luces -->
+    <div class="glow glow1"></div>
+    <div class="glow glow2"></div>
+
+    <!-- 🐝 abeja -->
+    <div class="bee">
+        <img
+            src="{% static 'img/pngwing.com.png' %}"
+            alt="abeja"
+        >
+    </div>
+
+    <!-- 🌿 contenido -->
+    <div class="dashboard-content">
+
+        <h1>
+            Bienvenido, {{ user.username }} 🍯
+        </h1>
+
+        <p>
+            “Cada gota de miel guarda la dedicación de nuestras abejas,
+            la riqueza de la naturaleza y el amor por lo artesanal.” 🐝
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 🌎 MAPA -->
+
+<section class="map-section">
+
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            🌿 Conoce nuestras fincas apícolas
+        </h2>
+
+        <div id="map"></div>
+
+    </div>
+
+</section>
+
+<!-- 🌎 LEAFLET -->
+
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet/dist/leaflet.css"
+/>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+
+    // 🌎 Crear mapa
+
+    var map = L.map('map').setView([4.7110, -74.0721], window.innerWidth < 768 ? 7 : 8);
+
+    // 🌿 Fondo mapa
+
+    L.tileLayer(
+        'https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+        {
+            attribution: 'MielRaíz'
+        }
+    ).addTo(map);
+
+    // 🐝 marcador ejemplo
+
+    var marker = L.marker([4.6097, -74.0817]).addTo(map);
+
+    marker.bindPopup(`
+        <div style="width:250px;">
+
+            <img
+                src="https://images.unsplash.com/photo-1587049352851-8d4e89133924?q=80&w=1200&auto=format&fit=crop"
+
+                style="
+                    width:100%;
+                    height:150px;
+                    object-fit:cover;
+                    border-radius:15px;
+                "
+            >
+
+            <h5 class="mt-3">
+                Apicultura Cardona🍯
+            </h5>
+
+            <p>
+                Miel artesanal producida en Cundinamarca.
+            </p>
+
+            <a href="/producto/1/"
+                class="btn btn-warning w-100">
+                Comprar miel 🍯
+            </a>
+
+        </div>
+    `);
+
+</script>
+
+{% endblock %}

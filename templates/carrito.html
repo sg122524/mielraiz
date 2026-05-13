@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="container py-5 mt-5">
+
+    <h1 class="mb-5 text-center">
+        🛒 Tu carrito
+    </h1>
+
+    {% if request.session.carrito %}
+
+    <div class="table-responsive">
+
+        <table class="table align-middle">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Imagen</th>
+                    <th>Producto</th>
+                    <th>Precio</th>
+                    <th>Cantidad</th>
+                    <th>Subtotal</th>
+                    <th>Acciones</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for key, value in request.session.carrito.items %}
+
+                <tr>
+
+                    <td>
+                        <img src="{{ value.imagen }}"
+                             width="80"
+                             class="rounded">
+                    </td>
+
+                    <td>{{ value.nombre }}</td>
+
+                    <td>$ {{ value.precio }}</td>
+
+                    <td>{{ value.cantidad }}</td>
+
+                    <td>
+                        $
+                        {% widthratio value.precio 1 value.cantidad %}
+                    </td>
+
+                    <td>
+
+                        <a href="{% url 'agregar_producto' key %}"
+                           class="btn btn-success btn-sm">
+
+                            +
+
+                        </a>
+
+                        <a href="{% url 'restar_producto' key %}"
+                           class="btn btn-warning btn-sm">
+
+                            -
+
+                        </a>
+
+                        <a href="{% url 'eliminar_producto' key %}"
+                           class="btn btn-danger btn-sm">
+
+                            🗑
+
+                        </a>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="text-end">
+
+        <a href="{% url 'limpiar_carrito' %}"
+           class="btn btn-outline-danger">
+
+            Vaciar carrito
+
+        </a>
+
+    </div>
+
+    {% else %}
+
+    <div class="text-center">
+
+        <h3>Tu carrito está vacío 😢</h3>
+
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,277 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+
+.hero-finca {
+
+    height: 90vh;
+
+    background:
+        linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+        url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?q=80&w=1600&auto=format&fit=crop');
+
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    color: white;
+}
+
+.hero-finca h1 {
+
+    font-size: 4rem;
+    font-weight: bold;
+
+    text-shadow: 2px 2px 20px rgba(0,0,0,0.5);
+}
+
+.section {
+
+    padding: 80px 20px;
+}
+
+.glass {
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(12px);
+
+    border-radius: 25px;
+
+    padding: 40px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.apicultor-img {
+
+    width: 220px;
+    height: 220px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 6px solid #f5b700;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.video-container {
+
+    border-radius: 25px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.info-card {
+
+    background: #fff8e8;
+
+    border-radius: 20px;
+
+    padding: 30px;
+
+    transition: 0.3s;
+}
+
+.info-card:hover {
+
+    transform: translateY(-5px);
+}
+
+</style>
+
+<!-- 🌿 HERO -->
+
+<section class="hero-finca">
+
+    <div>
+
+        <h1>
+            🍯 Apicultura Cardona
+        </h1>
+
+        <p class="fs-4">
+            Desde las montañas de Cundinamarca hasta tu hogar 🐝
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 📖 HISTORIA -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="glass">
+
+            <h2 class="mb-4">
+                Nuestra historia 🌿
+            </h2>
+
+            <p class="fs-5">
+
+                La Finca Cardona nació hace más de 20 años con el sueño de
+                preservar la apicultura artesanal y proteger las abejas de
+                nuestras montañas.
+
+                Cada frasco de miel representa el trabajo cuidadoso de nuestras
+                colmenas, el respeto por la naturaleza y el amor por la tradición.
+
+                En MielRaíz creemos en una producción transparente,
+                sostenible y humana 🍯🐝
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 🐝 APICULTOR -->
+
+<section class="section bg-light">
+
+    <div class="container text-center">
+
+        <img
+            src="{% static 'img/apicultor.png' %}"
+            class="apicultor-img mb-4"
+        >
+
+        <h2>
+            Juan Pérez 
+        </h2>
+
+        <p class="fs-5 mt-3">
+
+            Apicultor apasionado por la conservación de las abejas y
+            productor artesanal de miel multifloral en Ubaté, Cundinamarca.
+
+        </p>
+
+    </div>
+
+</section>
+
+<!-- 🎥 VIDEO -->
+
+<section class="section">
+
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            🎥 Cómo producimos nuestra miel
+        </h2>
+
+        <div class="video-container">
+
+            <video controls width="100%" style="border-radius:25px;">
+
+                <source
+                    src="{% static 'C:\Users\Sara\mi_proyecto\static\img\mivideo.mp4' %}"
+                    type="video/mp4"
+                >
+
+            </video>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 🍯 TRAZABILIDAD -->
+
+<section class="section bg-light">
+
+    <div class="container">
+
+        <h2 class="text-center mb-5">
+            🌎 Trazabilidad del producto
+        </h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-4">
+
+                <div class="info-card">
+
+                    <h4>📍 Ubicación</h4>
+
+                    <p>
+                        Ubaté, Cundinamarca
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="info-card">
+
+                    <h4>🌸 Floración</h4>
+
+                    <p>
+                        Eucalipto y multifloral
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="info-card">
+
+                    <h4>🐝 Producción</h4>
+
+                    <p>
+                        100% artesanal
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- 🛒 CTA -->
+
+<section class="section text-center">
+
+    <div class="container">
+
+        <h2 class="mb-4">
+            Lleva esta miel a tu hogar 🍯
+        </h2>
+
+        <button class="btn btn-warning btn-lg px-5 py-3">
+
+            Comprar ahora 🐝
+
+        </button>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- 🌄 HERO -->
+{% if user.is_authenticated %}
+
+<p class="mt-3 fs-5">
+    Bienvenido de nuevo,
+    <span class="fw-bold text-warning">
+        {{ user.username }}
+    </span>
+    🍯
+</p>
+
+{% endif %}
+
+
+<section id="inicio" 
+class="d-flex justify-content-center align-items-center text-center text-white"
+style="
+height: 100vh;
+background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+url('{% static "img/miel.png" %}') center/cover no-repeat;
+">
+
+```
+<div>
+    <h1 class="display-2 fw-bold" style="font-family: 'Playfair Display', serif;">
+        MielRaíz
+    </h1>
+
+    <p class="lead fs-4">
+        De la naturaleza directamente a tu hogar
+    </p>
+
+    <a href="#productos" class="btn btn-warning btn-lg mt-3">
+        Ver productos
+    </a>
+</div>
+```
+
+</section>
+
+<!-- 🍯 PRODUCTOS -->
+
+<section id="productos" class="container py-5">
+
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Nuestras mieles</h2>
+        <p class="text-muted">
+            Productos 100% naturales directamente desde la finca
+        </p>
+    </div>
+
+    <div class="row">
+
+        {% for producto in productos %}
+
+        <div class="col-md-4 mb-4">
+
+            <div class="card shadow h-100 border-0">
+
+                <img src="{{ producto.imagen.url }}"
+                     class="card-img-top"
+                     style="height: 300px; object-fit: cover;">
+
+                <div class="card-body d-flex flex-column">
+
+                    <h5 class="card-title fw-bold">
+                        {{ producto.nombre }}
+                    </h5>
+
+                    <p class="text-muted small">
+                        Productor:
+                        {{ producto.productor.nombre_finca }}
+                    </p>
+
+                    <p class="card-text">
+                        {{ producto.descripcion|truncatewords:15 }}
+                    </p>
+
+                    <h4 class="text-warning fw-bold mt-auto">
+                        $ {{ producto.precio }}
+                    </h4>
+
+                    <a href="{% url 'detalle_producto' producto.id %}"
+                    class="btn btn-warning w-100 mt-3">
+
+                        Ver producto 🍯
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="text-center">
+            <p>No hay productos disponibles 😢</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- 🐝 QUIÉNES SOMOS -->
+
+<section id="quienes" class="container py-5">
+    <div class="row align-items-center">
+        <div class="col-md-6 text-center">
+            <img src="{% static 'img/logo.png' %}" 
+                 class="rounded-circle shadow"
+                 style="width: 250px; height: 250px; object-fit: cover;">
+        </div>
+        <div class="col-md-6">
+            <h2>Quiénes somos</h2>
+            <p>En MielRaíz conectamos a productores locales con personas que valoran lo natural. Nuestra miel es 100% pura y proviene de fincas colombianas.</p>
+        </div>
+    </div>
+</section>
+
+<!-- 🌱 PROPÓSITO -->
+
+<section id="proposito" class="bg-warning text-dark py-5 text-center">
+    <div class="container">
+        <h2>Nuestro propósito</h2>
+        <p class="lead">Apoyar la apicultura sostenible y ofrecer productos auténticos que cuidan tu salud.</p>
+    </div>
+</section>
+
+<!-- 📞 CONTACTO -->
+
+<section id="contacto" class="container py-5 text-center">
+    <h2>Contacto</h2>
+    <p>Email: contacto@mielraiz.com</p>
+    <p>Teléfono: 311 485 4688</p>
+</section>
+
+{% endblock %}
